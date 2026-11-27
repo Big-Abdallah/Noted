@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-page: var(--theme-page);
+  --color-surface: var(--theme-surface);
+  --color-input: var(--theme-input);
+  --color-border: var(--theme-border);
+  --color-text: var(--theme-text);
+  --color-muted: var(--theme-muted);
+  --color-brand: var(--theme-brand);
+  --color-brand-hover: var(--theme-brand-hover);
+  --color-brand-foreground: var(--theme-brand-foreground);
+  --color-brand-soft: var(--theme-brand-soft);
+  --color-brand-chip: var(--theme-brand-chip);
+  --color-brand-soft-text: var(--theme-brand-soft-text);
+  --color-error: var(--theme-error);
+  --color-success: var(--theme-success);
+  --color-note-default: var(--theme-note-default);
+  --color-note-sage: var(--theme-note-sage);
+  --color-note-sand: var(--theme-note-sand);
+  --color-note-mist: var(--theme-note-mist);
+  --color-note-lilac: var(--theme-note-lilac);
+  --color-skeleton: var(--theme-skeleton);
+  --color-skeleton-highlight: var(--theme-skeleton-highlight);
+}
+
+:root {
+  color-scheme: light;
+  --font-sans: 'Manrope', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Manrope', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --theme-page: #f7f8f5;
+  --theme-surface: #ffffff;
+  --theme-input: #fcfdfb;
+  --theme-border: #e4e9e3;
+  --theme-text: #242d29;
+  --theme-muted: #525c55;
+  --theme-brand: #2f634e;
+  --theme-brand-hover: #244e3e;
+  --theme-brand-foreground: #ffffff;
+  --theme-brand-soft: #e7eee6;
+  --theme-brand-chip: #d3e4d7;
+  --theme-brand-soft-text: #365941;
+  --theme-error: #a63e36;
+  --theme-success: #2c6643;
+  --theme-note-default: #f0f3e7;
+  --theme-note-sage: #f0f3e7;
+  --theme-note-sand: #f7eee3;
+  --theme-note-mist: #eaf1ee;
+  --theme-note-lilac: #f1edf4;
+  --theme-skeleton: #edf0e9;
+  --theme-skeleton-highlight: #dfe5dc;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --theme-page: #171e1a;
+  --theme-surface: #202923;
+  --theme-input: #1b241e;
+  --theme-border: #3b4940;
+  --theme-text: #edf3ee;
+  --theme-muted: #c0ccc3;
+  --theme-brand: #86c99b;
+  --theme-brand-hover: #a0d7b1;
+  --theme-brand-foreground: #152019;
+  --theme-brand-soft: #2b3c30;
+  --theme-brand-chip: #344a39;
+  --theme-brand-soft-text: #b8dac0;
+  --theme-error: #ff938b;
+  --theme-success: #88d9a0;
+  --theme-note-default: #29342d;
+  --theme-note-sage: #2d3b30;
+  --theme-note-sand: #40372b;
+  --theme-note-mist: #293a37;
+  --theme-note-lilac: #383044;
+  --theme-skeleton: #26312a;
+  --theme-skeleton-highlight: #344139;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: var(--font-sans);
+  color: var(--theme-text);
+  background: var(--theme-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+@layer base {
+  a {
+    color: inherit;
+  }
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.note-print-only {
+  display: none;
+}
+
+::selection {
+  color: var(--theme-brand-foreground);
+  background: var(--theme-brand);
+}
+
+@page {
+  margin: 20mm;
+}
+
+@media print {
+  :root,
+  body,
+  #root {
+    min-height: 0;
+    background: #fff !important;
+  }
+
+  body {
+    min-width: 0;
+  }
+
+  body > * {
+    display: none !important;
+  }
+
+  body > .note-print-only {
+    display: block !important;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    color: #111;
+    background: #fff;
+    font: 12pt/1.65 var(--font-sans);
+  }
+
+  .note-print-only h1 {
+    margin: 0 0 8mm;
+    color: #111;
+    font: 700 24pt/1.25 var(--font-heading);
+    overflow-wrap: anywhere;
+  }
+
+  .note-print-only time {
+    display: block;
+    margin-bottom: 10mm;
+    color: #555;
+    font-size: 10pt;
+  }
+
+  .note-print-content {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

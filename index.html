@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8f5" />
+    <meta name="description" content="A calm home for your notes and ideas." />
+    <title>Noted — make room for every thought</title>
+    <style>
+      html {
+        color-scheme: light;
+        background: #f7f8f5;
+      }
+
+      html.dark {
+        color-scheme: dark;
+        background: #171e1a;
+      }
+    </style>
+    <script>
+      (() => {
+        let preference = 'system'
+        try {
+          const storedPreference = localStorage.getItem('noted-theme')
+          if (['light', 'dark', 'system'].includes(storedPreference)) {
+            preference = storedPreference
+          }
+        } catch {
+          preference = 'system'
+        }
+        const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false
+        const dark = preference === 'dark' || (preference === 'system' && prefersDark)
+        document.documentElement.classList.toggle('dark', dark)
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#171e1a' : '#f7f8f5'
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
