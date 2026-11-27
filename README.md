@@ -1,71 +1,392 @@
-# Noted
+# ✦ Noted — Your Private Space for Thoughts
 
-A private notes app with email OTP verification, sign-in, and user-owned notes.
+<p align="center">
+  <strong>A modern, secure, and thoughtfully designed personal notes app.</strong>
+</p>
 
-## Run locally with MongoDB Atlas
+<p align="center">
+  Capture your thoughts, organize ideas, and keep everything that matters in one private space.
+</p>
 
-1. Install Node.js 20.19+ or 22.12+.
-2. In MongoDB Atlas, create a cluster and a database user. In **Network Access**, allow the IP address of the machine running this app.
-3. Install dependencies:
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
+  <img src="https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=node.js&logoColor=white" />
+  <img src="https://img.shields.io/badge/Express-5-000000?style=for-the-badge&logo=express&logoColor=white" />
+  <img src="https://img.shields.io/badge/MongoDB-Database-47A248?style=for-the-badge&logo=mongodb&logoColor=white" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" />
+</p>
 
-   ```sh
-   npm install
-   ```
+<p align="center">
+  <a href="https://github.com/Big-Abdallah/Noted/stargazers">Star this project ⭐</a>
+  ·
+  <a href="https://github.com/Big-Abdallah/Noted/issues">Report an issue 🐛</a>
+</p>
 
-4. Create local configuration:
+---
 
-   ```sh
-   cp .env.example .env
-   ```
+## ✨ Overview
 
-5. Set `APP_SECRET` to a unique random value of at least 32 characters. For example:
+**Noted** is a full-stack personal note-taking application designed to make capturing, organizing, and managing thoughts effortless.
 
-   ```sh
-   node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"
-   ```
+Built with a focus on simplicity, privacy, and functionality, Noted combines a clean writing experience with secure authentication, flexible organization tools, and reliable note management.
 
-6. In Atlas, choose **Connect → Drivers** and copy the connection string. Replace the sample `MONGODB_URI` in `.env` with that URI, filling in the database user's username and password. If the password contains reserved URI characters, percent-encode them. Keep `MONGODB_DB=noted`; MongoDB creates the database and collections when the app first saves data.
-7. Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and `MAIL_FROM` in `.env` using your email provider's SMTP settings. Email verification requires working SMTP settings.
-8. To enable Google sign-in, create an OAuth 2.0 Web application client in Google Cloud, set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env`, and add `http://localhost:5173/api/auth/google/callback` as an authorized redirect URI. Set `GOOGLE_REDIRECT_URI` to that exact URI. For another host or port, update both Google Cloud and `.env` to match.
-9. Start the frontend and API:
+Whether you're jotting down a quick idea, managing personal notes, or organizing information for later, Noted keeps your workspace simple and your thoughts organized.
 
-   ```sh
-   npm run dev
-   ```
+---
 
-Open the Vite URL shown in the terminal. The Vite development server proxies `/api` requests to the API on port 3000.
+## 🚀 Features
 
-## Production
+### 📝 Notes Management
+- Create, edit, and delete notes.
+- Automatically save notes on the server.
+- Organize notes using customizable tags.
+- Add up to **10 tags per note**.
+- Search through your notes.
+- Filter notes by tags.
+- Cursor-based pagination for efficient browsing.
 
-Set `NODE_ENV=production`, use a strong `APP_SECRET`, configure SMTP, then run:
+### 📂 Organization
+- Archive notes without losing them.
+- Dedicated archive view with search and tag filtering.
+- Move deleted notes to Trash.
+- Restore notes whenever you need them.
+- Permanently delete notes.
+- Automatically purge trashed notes after **30 days**.
 
-```sh
+### 🔐 Authentication & Security
+- User registration and email verification.
+- Six-digit, expiring email verification codes.
+- Secure sign-in with HTTP-only session cookies.
+- Google OAuth sign-in support.
+- Passwords hashed using **scrypt**.
+- Verification codes stored as keyed hashes.
+- Server-side ownership checks for notes.
+- Rate limiting for sensitive endpoints.
+
+### 🖥️ Personalization
+- Light mode.
+- Dark mode.
+- System theme.
+- Theme preferences saved locally.
+- Export notes to Markdown.
+- Print notes or save them as PDF.
+
+### 🛡️ Session Management
+- Review active signed-in devices.
+- Revoke individual sessions.
+- Sign out from other devices.
+- Manage account sessions from Settings.
+
+---
+
+## 🧰 Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| React 19 | Frontend UI |
+| Vite | Development server and build tooling |
+| Tailwind CSS 4 | Styling |
+| Node.js | Backend runtime |
+| Express 5 | REST API |
+| MongoDB | Database |
+| Mongoose | Database modeling |
+| React Router | Client-side routing |
+| React Hook Form | Form management |
+| Zod | Validation |
+| Axios | HTTP requests |
+| Nodemailer | Email delivery |
+| Google OAuth 2.0 | Google authentication |
+| Lucide React | Icons |
+
+---
+
+## 🏗️ Architecture
+
+Noted uses a full-stack architecture with a React frontend and an Express API backed by MongoDB.
+
+```mermaid
+flowchart TD
+    A[User / Browser] --> B[React + Vite Frontend]
+    B --> C[API Requests]
+    C --> D[Express REST API]
+    D --> E[Authentication & Sessions]
+    D --> F[Notes & User Services]
+    E --> G[(MongoDB)]
+    F --> G
+    D --> H[Email Service / SMTP]
+    D --> I[Google OAuth 2.0]
+```
+
+---
+
+## 📦 Getting Started
+
+Follow these steps to run Noted locally.
+
+### Prerequisites
+
+Make sure you have:
+
+- [Node.js](https://nodejs.org/) — `20.19+` or `22.12+`
+- npm
+- [MongoDB Atlas](https://www.mongodb.com/atlas) account or a MongoDB instance
+- SMTP credentials for email verification
+- Google OAuth credentials *(optional)*
+
+### 1. Clone the repository
+
+```bash
+git clone git@github.com:Big-Abdallah/Noted.git
+cd Noted
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure environment variables
+
+Create your local environment file:
+
+```bash
+cp .env.example .env
+```
+
+Generate a secure application secret:
+
+```bash
+node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"
+```
+
+Copy the generated secret into your `.env` file as `APP_SECRET`.
+
+### 4. Configure MongoDB
+
+1. Create a cluster in MongoDB Atlas.
+2. Create a database user.
+3. Configure Network Access to allow your development machine.
+4. Copy your MongoDB connection string.
+5. Update `MONGODB_URI` in `.env`.
+
+The default database name is:
+
+```env
+MONGODB_DB=noted
+```
+
+### 5. Configure email verification
+
+Add your SMTP provider credentials to `.env`.
+
+Email verification and code resending require a working SMTP configuration.
+
+### 6. Configure Google OAuth *(Optional)*
+
+To enable Google sign-in:
+
+1. Create an OAuth 2.0 Web Application in Google Cloud Console.
+2. Add your Google Client ID and Client Secret to `.env`.
+3. Configure the authorized redirect URI:
+
+```text
+http://localhost:5173/api/auth/google/callback
+```
+
+4. Make sure `GOOGLE_REDIRECT_URI` matches the authorized URI exactly.
+
+### 7. Start the application
+
+```bash
+npm run dev
+```
+
+The development command starts both the backend API and frontend development server.
+
+Open the Vite URL displayed in your terminal.
+
+---
+
+## ⚙️ Environment Variables
+
+Create a `.env` file in the project root.
+
+| Variable | Description |
+|---|---|
+| `PORT` | Backend server port |
+| `APP_SECRET` | Secret used by the application |
+| `MONGODB_URI` | MongoDB connection string |
+| `MONGODB_DB` | Database name |
+| `SMTP_HOST` | SMTP server hostname |
+| `SMTP_PORT` | SMTP server port |
+| `SMTP_SECURE` | Whether SMTP uses TLS |
+| `SMTP_USER` | SMTP account username |
+| `SMTP_PASS` | SMTP account password / app password |
+| `MAIL_FROM` | Sender email address |
+| `GOOGLE_CLIENT_ID` | Google OAuth Client ID |
+| `GOOGLE_CLIENT_SECRET` | Google OAuth Client Secret |
+| `GOOGLE_REDIRECT_URI` | Google OAuth callback URL |
+
+### Example
+
+```env
+PORT=3000
+
+APP_SECRET=your-generated-secret
+
+MONGODB_URI=mongodb+srv://username:password@cluster/
+MONGODB_DB=noted
+
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-app-password
+MAIL_FROM=your-email@gmail.com
+
+GOOGLE_CLIENT_ID=your-google-client-id
+GOOGLE_CLIENT_SECRET=your-google-client-secret
+GOOGLE_REDIRECT_URI=http://localhost:5173/api/auth/google/callback
+```
+
+> ⚠️ Never commit your `.env` file, database credentials, OAuth secrets, or SMTP passwords.
+
+---
+
+## 📜 Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start frontend and backend in development mode |
+| `npm run dev:client` | Start the Vite frontend |
+| `npm run dev:server` | Start the backend with Node watch mode |
+| `npm run build` | Build the frontend for production |
+| `npm start` | Start the production server |
+| `npm run preview` | Preview the production frontend build |
+| `npm run lint` | Run Oxlint |
+
+### Production
+
+Set the environment to production, configure your secrets and database, then build:
+
+```bash
 npm run build
 npm start
 ```
 
-Serve the app over HTTPS in production so the session cookie is secure. Set `MONGODB_URI` to your Atlas connection string and `MONGODB_DB` to the database name. Keep the URI private and do not commit `.env`.
+For production deployments:
 
-## Features
+- Serve the application over HTTPS.
+- Use a strong, unique `APP_SECRET`.
+- Configure SMTP properly.
+- Use a valid MongoDB connection string.
+- Keep all credentials outside version control.
 
-- Register with a name, age (18–120), and 10–15 digit phone number, then verify an email address with a six-digit, expiring OTP.
-- Sign in with an HTTP-only session cookie.
-- Review signed-in devices, revoke individual sessions, or sign out everywhere else from Settings.
-- Create, edit, and delete notes; search the notebook and archive on the server, with cursor-based pagination.
-- Add up to 10 normalized tags to a note and filter the notebook by tag.
-- Archive notes to keep them out of the main notebook; archived notes have their own searchable, tag-filtered view.
-- Export notes as UTF-8 Markdown or use the browser's print-to-PDF flow.
-- Choose light, dark, or system appearance; theme changes apply immediately and are saved in the browser.
-- Move deleted notes to Trash, restore them, or permanently delete them; trashed notes are purged after 30 days.
-- Notes are restricted to their owner on every API request.
-- Passwords are stored as salted scrypt hashes; OTPs are stored as keyed hashes.
-- MongoDB stores users, verification codes, sessions, and notes in separate collections.
+---
 
-## Checks
+## 🔒 Security
 
-Run the linter and production build with:
+Security is a core part of Noted.
 
-```sh
+- Passwords are stored using salted **scrypt hashes**.
+- Email verification codes are stored as keyed hashes.
+- Authentication sessions use HTTP-only cookies.
+- Notes are protected by server-side ownership validation.
+- Sensitive endpoints use rate limiting.
+- Security headers are handled through Helmet.
+- Expired trashed notes are automatically cleaned up.
+
+Noted is designed so that authenticated users can access only their own notes.
+
+---
+
+## 📁 Project Structure
+
+```text
+Noted/
+├── public/              # Static assets
+├── server/              # Express backend and API
+├── src/                 # React frontend
+├── .env.example        # Environment template
+├── .gitignore
+├── index.html
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+---
+
+## 🧪 Quality Checks
+
+Before submitting changes or deploying, run:
+
+```bash
 npm run lint
 npm run build
 ```
+
+Both commands help catch code issues and verify that the frontend builds successfully.
+
+---
+
+## 🗺️ Roadmap
+
+Ideas for future improvements:
+
+- [ ] Rich-text editing experience
+- [ ] Keyboard shortcuts
+- [ ] Improved mobile workflows
+- [ ] Advanced note organization
+- [ ] More customization options
+- [ ] Additional productivity features
+
+---
+
+## 🤝 Contributing
+
+Contributions, suggestions, bug reports, and feature requests are welcome.
+
+1. Fork the repository.
+2. Create a feature branch.
+
+   ```bash
+   git checkout -b feature/your-feature
+   ```
+
+3. Commit your changes.
+
+   ```bash
+   git commit -m "feat: add your feature"
+   ```
+
+4. Push your branch.
+
+   ```bash
+   git push origin feature/your-feature
+   ```
+
+5. Open a Pull Request.
+
+---
+
+## 🐛 Issues & Feedback
+
+Found a bug or have an idea?
+
+[Open an Issue](https://github.com/Big-Abdallah/Noted/issues)
+
+---
+
+## 👨‍💻 Author
+
+**Abdallah**
+
+GitHub: [@Big-Abdallah](https://github.com/Big-Abdallah)
+
+---
+
+<p align="center">
+  Built with care — and a lot of notes. ✦
+</p>
